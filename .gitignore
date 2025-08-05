@@ -58,3 +58,6 @@ Thumbs.db
 .env.development.local
 .env.test.local
 .env.production.local
+
+# History files with sensitive data
+genai_history.txt
