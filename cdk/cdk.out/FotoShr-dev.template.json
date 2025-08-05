@@ -1,0 +1,2113 @@
+{
+ "Resources": {
+  "FotoShrVPC232DD348": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/Resource"
+   }
+  },
+  "FotoShrVPCPublicSubnet1Subnet081A5741": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/Subnet"
+   }
+  },
+  "FotoShrVPCPublicSubnet1RouteTableC0BEBC3A": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/RouteTable"
+   }
+  },
+  "FotoShrVPCPublicSubnet1RouteTableAssociation06A22657": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPublicSubnet1RouteTableC0BEBC3A"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCPublicSubnet1Subnet081A5741"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCPublicSubnet1DefaultRoute6FEF640F": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "FotoShrVPCIGW7D0B582A"
+    },
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPublicSubnet1RouteTableC0BEBC3A"
+    }
+   },
+   "DependsOn": [
+    "FotoShrVPCVPCGW7FAEC93C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "FotoShrVPCPublicSubnet1EIP185E99D6": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/EIP"
+   }
+  },
+  "FotoShrVPCPublicSubnet1NATGatewayD6D276D6": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "FotoShrVPCPublicSubnet1EIP185E99D6",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCPublicSubnet1Subnet081A5741"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "FotoShrVPCPublicSubnet1DefaultRoute6FEF640F",
+    "FotoShrVPCPublicSubnet1RouteTableAssociation06A22657"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet1/NATGateway"
+   }
+  },
+  "FotoShrVPCPublicSubnet2Subnet423B5CFE": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet2/Subnet"
+   }
+  },
+  "FotoShrVPCPublicSubnet2RouteTable2F6D523A": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet2/RouteTable"
+   }
+  },
+  "FotoShrVPCPublicSubnet2RouteTableAssociation6187F6FE": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPublicSubnet2RouteTable2F6D523A"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCPublicSubnet2Subnet423B5CFE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCPublicSubnet2DefaultRoute2D927394": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "FotoShrVPCIGW7D0B582A"
+    },
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPublicSubnet2RouteTable2F6D523A"
+    }
+   },
+   "DependsOn": [
+    "FotoShrVPCVPCGW7FAEC93C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "FotoShrVPCPrivateSubnet1SubnetAB711DCA": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet1/Subnet"
+   }
+  },
+  "FotoShrVPCPrivateSubnet1RouteTable2BE9E376": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet1/RouteTable"
+   }
+  },
+  "FotoShrVPCPrivateSubnet1RouteTableAssociation8C79E458": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPrivateSubnet1RouteTable2BE9E376"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCPrivateSubnet1SubnetAB711DCA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCPrivateSubnet1DefaultRoute197CC58B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "FotoShrVPCPublicSubnet1NATGatewayD6D276D6"
+    },
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPrivateSubnet1RouteTable2BE9E376"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "FotoShrVPCPrivateSubnet2Subnet5FB1CCEC": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet2/Subnet"
+   }
+  },
+  "FotoShrVPCPrivateSubnet2RouteTableA63CA0F4": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet2/RouteTable"
+   }
+  },
+  "FotoShrVPCPrivateSubnet2RouteTableAssociation566646F4": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPrivateSubnet2RouteTableA63CA0F4"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCPrivateSubnet2Subnet5FB1CCEC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCPrivateSubnet2DefaultRoute2DB6CE95": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "FotoShrVPCPublicSubnet1NATGatewayD6D276D6"
+    },
+    "RouteTableId": {
+     "Ref": "FotoShrVPCPrivateSubnet2RouteTableA63CA0F4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet1SubnetE5D9CCB3": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.4.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Database"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/DatabaseSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet1/Subnet"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet1RouteTable7D566F48": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/DatabaseSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet1/RouteTable"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet1RouteTableAssociation791E956E": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCDatabaseSubnet1RouteTable7D566F48"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCDatabaseSubnet1SubnetE5D9CCB3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet1/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet2SubnetBAF826D7": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.5.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Database"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Isolated"
+     },
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/DatabaseSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet2/Subnet"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet2RouteTable087CC327": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC/DatabaseSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet2/RouteTable"
+   }
+  },
+  "FotoShrVPCDatabaseSubnet2RouteTableAssociationB60D3491": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "FotoShrVPCDatabaseSubnet2RouteTable087CC327"
+    },
+    "SubnetId": {
+     "Ref": "FotoShrVPCDatabaseSubnet2SubnetBAF826D7"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/DatabaseSubnet2/RouteTableAssociation"
+   }
+  },
+  "FotoShrVPCIGW7D0B582A": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/FotoShrVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/IGW"
+   }
+  },
+  "FotoShrVPCVPCGW7FAEC93C": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "FotoShrVPCIGW7D0B582A"
+    },
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/VPCGW"
+   }
+  },
+  "FotoShrVPCRestrictDefaultSecurityGroupCustomResourceAD52C57A": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "FotoShrVPC232DD348",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "046668999526"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrVPC/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-east-1:046668999526:security-group/",
+             {
+              "Fn::GetAtt": [
+               "FotoShrVPC232DD348",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-046668999526-us-east-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "VPCFlowLogGroup9559E1E7": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 7
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/VPCFlowLogGroup/Resource"
+   }
+  },
+  "VPCFlowLogsIAMRoleFF7B3C14": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "vpc-flow-logs.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/VPCFlowLogs"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/VPCFlowLogs/IAMRole/Resource"
+   }
+  },
+  "VPCFlowLogsIAMRoleDefaultPolicy0D9292CF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:DescribeLogStreams",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "VPCFlowLogGroup9559E1E7",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": "iam:PassRole",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "VPCFlowLogsIAMRoleFF7B3C14",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "VPCFlowLogsIAMRoleDefaultPolicy0D9292CF",
+    "Roles": [
+     {
+      "Ref": "VPCFlowLogsIAMRoleFF7B3C14"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/VPCFlowLogs/IAMRole/DefaultPolicy/Resource"
+   }
+  },
+  "VPCFlowLogsFlowLogD2BDB2A5": {
+   "Type": "AWS::EC2::FlowLog",
+   "Properties": {
+    "DeliverLogsPermissionArn": {
+     "Fn::GetAtt": [
+      "VPCFlowLogsIAMRoleFF7B3C14",
+      "Arn"
+     ]
+    },
+    "LogDestinationType": "cloud-watch-logs",
+    "LogGroupName": {
+     "Ref": "VPCFlowLogGroup9559E1E7"
+    },
+    "ResourceId": {
+     "Ref": "FotoShrVPC232DD348"
+    },
+    "ResourceType": "VPC",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "FotoShr-dev/VPCFlowLogs"
+     }
+    ],
+    "TrafficType": "ALL"
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/VPCFlowLogs/FlowLog"
+   }
+  },
+  "FotoShrImageBucket2F61FA68": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "fotoshr-images-dev-046668999526",
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "*"
+       ],
+       "AllowedMethods": [
+        "GET",
+        "HEAD"
+       ],
+       "AllowedOrigins": [
+        "*"
+       ],
+       "MaxAge": 3000
+      }
+     ]
+    },
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+       },
+       "Id": "DeleteIncompleteMultipartUploads",
+       "Status": "Enabled"
+      },
+      {
+       "Id": "TransitionToIA",
+       "Status": "Enabled",
+       "Transitions": [
+        {
+         "StorageClass": "STANDARD_IA",
+         "TransitionInDays": 30
+        }
+       ]
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "VersioningConfiguration": {
+     "Status": "Enabled"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrImageBucket/Resource"
+   }
+  },
+  "FotoShrImageBucketPolicy13E8DEA5": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "FotoShrImageBucket2F61FA68"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FotoShrImageBucket2F61FA68",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FotoShrImageBucket2F61FA68",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrImageBucket/Policy/Resource"
+   }
+  },
+  "DatabaseSecurityGroup7319C0F6": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for FotoShr RDS database",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/DatabaseSecurityGroup/Resource"
+   }
+  },
+  "DatabaseSecurityGroupfromFotoShrdevECSSecurityGroup0539FE185432C7ED6985": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow ECS tasks to connect to PostgreSQL",
+    "FromPort": 5432,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "DatabaseSecurityGroup7319C0F6",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ECSSecurityGroupA14DBE7D",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5432
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/DatabaseSecurityGroup/from FotoShrdevECSSecurityGroup0539FE18:5432"
+   }
+  },
+  "DatabaseSubnetGroup": {
+   "Type": "AWS::RDS::DBSubnetGroup",
+   "Properties": {
+    "DBSubnetGroupDescription": "Subnet group for FotoShr database",
+    "SubnetIds": [
+     {
+      "Ref": "FotoShrVPCDatabaseSubnet1SubnetE5D9CCB3"
+     },
+     {
+      "Ref": "FotoShrVPCDatabaseSubnet2SubnetBAF826D7"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/DatabaseSubnetGroup/Default"
+   }
+  },
+  "DatabaseParameterGroupC9757D64": {
+   "Type": "AWS::RDS::DBParameterGroup",
+   "Properties": {
+    "Description": "Parameter group for postgres15",
+    "Family": "postgres15",
+    "Parameters": {
+     "shared_preload_libraries": "pg_stat_statements",
+     "log_statement": "all",
+     "log_min_duration_statement": "1000",
+     "max_connections": "200"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/DatabaseParameterGroup/Resource"
+   }
+  },
+  "FotoShrDatabaseMonitoringRoleBF97E10C": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "monitoring.rds.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrDatabase/MonitoringRole/Resource"
+   }
+  },
+  "FotoShrdevFotoShrDatabaseSecret79BA778F3fdaad7efa858a3daf9490cf0a702aeb": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Generated by the CDK for stack: ",
+       {
+        "Ref": "AWS::StackName"
+       }
+      ]
+     ]
+    },
+    "GenerateSecretString": {
+     "ExcludeCharacters": " %+~`#$&*()|[]{}:;<>?!'/@\"\\",
+     "GenerateStringKey": "password",
+     "PasswordLength": 30,
+     "SecretStringTemplate": "{\"username\":\"fotoshr_admin\"}"
+    },
+    "Name": "fotoshr-db-credentials-dev"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrDatabase/Secret/Resource"
+   }
+  },
+  "FotoShrDatabaseSecretAttachment5EB0F403": {
+   "Type": "AWS::SecretsManager::SecretTargetAttachment",
+   "Properties": {
+    "SecretId": {
+     "Ref": "FotoShrdevFotoShrDatabaseSecret79BA778F3fdaad7efa858a3daf9490cf0a702aeb"
+    },
+    "TargetId": {
+     "Ref": "FotoShrDatabase83194326"
+    },
+    "TargetType": "AWS::RDS::DBInstance"
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrDatabase/Secret/Attachment/Resource"
+   }
+  },
+  "FotoShrDatabase83194326": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "AllocatedStorage": "20",
+    "BackupRetentionPeriod": 1,
+    "CopyTagsToSnapshot": true,
+    "DBInstanceClass": "db.t3.micro",
+    "DBName": "fotoshr",
+    "DBParameterGroupName": {
+     "Ref": "DatabaseParameterGroupC9757D64"
+    },
+    "DBSubnetGroupName": {
+     "Ref": "DatabaseSubnetGroup"
+    },
+    "DeleteAutomatedBackups": true,
+    "DeletionProtection": false,
+    "EnablePerformanceInsights": true,
+    "Engine": "postgres",
+    "EngineVersion": "15.7",
+    "MasterUserPassword": {
+     "Fn::Join": [
+      "",
+      [
+       "{{resolve:secretsmanager:",
+       {
+        "Ref": "FotoShrdevFotoShrDatabaseSecret79BA778F3fdaad7efa858a3daf9490cf0a702aeb"
+       },
+       ":SecretString:password::}}"
+      ]
+     ]
+    },
+    "MasterUsername": "fotoshr_admin",
+    "MaxAllocatedStorage": 100,
+    "MonitoringInterval": 60,
+    "MonitoringRoleArn": {
+     "Fn::GetAtt": [
+      "FotoShrDatabaseMonitoringRoleBF97E10C",
+      "Arn"
+     ]
+    },
+    "PerformanceInsightsRetentionPeriod": 7,
+    "StorageEncrypted": true,
+    "StorageType": "gp2",
+    "VPCSecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "DatabaseSecurityGroup7319C0F6",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrDatabase/Resource"
+   }
+  },
+  "ECSExecutionRoleA044C6CA": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+       ]
+      ]
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": "secretsmanager:GetSecretValue",
+         "Effect": "Allow",
+         "Resource": [
+          "arn:aws:secretsmanager:us-east-1:046668999526:secret:fotoshr-app-secrets-dev-*",
+          {
+           "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+          }
+         ]
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "SecretsManagerAccess"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSExecutionRole/Resource"
+   }
+  },
+  "ECSExecutionRoleDefaultPolicy91A8E3CE": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "FotoShrLogGroup50CEBECE",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Ref": "FotoShrAppSecrets7C0B46D6"
+        },
+        {
+         "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ECSExecutionRoleDefaultPolicy91A8E3CE",
+    "Roles": [
+     {
+      "Ref": "ECSExecutionRoleA044C6CA"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "ECSTaskRoleF2ADB362": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:DeleteObject",
+          "s3:GetObject",
+          "s3:PutObject"
+         ],
+         "Effect": "Allow",
+         "Resource": {
+          "Fn::Join": [
+           "",
+           [
+            {
+             "Fn::GetAtt": [
+              "FotoShrImageBucket2F61FA68",
+              "Arn"
+             ]
+            },
+            "/uploads/*"
+           ]
+          ]
+         }
+        },
+        {
+         "Action": "s3:ListBucket",
+         "Condition": {
+          "StringLike": {
+           "s3:prefix": [
+            "uploads/*"
+           ]
+          }
+         },
+         "Effect": "Allow",
+         "Resource": {
+          "Fn::GetAtt": [
+           "FotoShrImageBucket2F61FA68",
+           "Arn"
+          ]
+         }
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "S3Access"
+     },
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": "secretsmanager:GetSecretValue",
+         "Effect": "Allow",
+         "Resource": [
+          "arn:aws:secretsmanager:us-east-1:046668999526:secret:fotoshr-app-secrets-dev-*",
+          {
+           "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+          }
+         ]
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "SecretsManagerAccess"
+     },
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": [
+          "logs:CreateLogStream",
+          "logs:PutLogEvents"
+         ],
+         "Effect": "Allow",
+         "Resource": "arn:aws:logs:us-east-1:046668999526:log-group:/aws/ecs/fotoshr-dev:*"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "CloudWatchLogs"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSTaskRole/Resource"
+   }
+  },
+  "ECSTaskRoleDefaultPolicy82FC9293": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:PutLogEvents",
+        "ssmmessages:CreateControlChannel",
+        "ssmmessages:CreateDataChannel",
+        "ssmmessages:OpenControlChannel",
+        "ssmmessages:OpenDataChannel"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ECSTaskRoleDefaultPolicy82FC9293",
+    "Roles": [
+     {
+      "Ref": "ECSTaskRoleF2ADB362"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSTaskRole/DefaultPolicy/Resource"
+   }
+  },
+  "RDSMonitoringRoleBCB48A95": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "monitoring.rds.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/RDSMonitoringRole/Resource"
+   }
+  },
+  "FotoShrCluster1B3E47AA": {
+   "Type": "AWS::ECS::Cluster",
+   "Properties": {
+    "ClusterSettings": [
+     {
+      "Name": "containerInsights",
+      "Value": "enabled"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrCluster/Resource"
+   }
+  },
+  "ECSSecurityGroupA14DBE7D": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for FotoShr ECS tasks",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSSecurityGroup/Resource"
+   }
+  },
+  "ECSSecurityGroupfromFotoShrdevALBSecurityGroup92304A7250008E67CE23": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow ALB to reach ECS tasks",
+    "FromPort": 5000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "ECSSecurityGroupA14DBE7D",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ALBSecurityGroup29A3BDEF",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5000
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ECSSecurityGroup/from FotoShrdevALBSecurityGroup92304A72:5000"
+   }
+  },
+  "FotoShrLogGroup50CEBECE": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/ecs/fotoshr-dev",
+    "RetentionInDays": 7
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrLogGroup/Resource"
+   }
+  },
+  "ALBSecurityGroup29A3BDEF": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for FotoShr Application Load Balancer",
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "102.215.57.131/32",
+      "Description": "Allow HTTP traffic from authorized IP 1: 102.215.57.131/32",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     },
+     {
+      "CidrIp": "102.215.57.131/32",
+      "Description": "Allow HTTPS traffic from authorized IP 1: 102.215.57.131/32",
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     },
+     {
+      "CidrIp": "3.96.41.45/32",
+      "Description": "Allow HTTP traffic from authorized IP 2: 3.96.41.45/32",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     },
+     {
+      "CidrIp": "3.96.41.45/32",
+      "Description": "Allow HTTPS traffic from authorized IP 2: 3.96.41.45/32",
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     },
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow from anyone on port 80",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     }
+    ],
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ALBSecurityGroup/Resource"
+   }
+  },
+  "ALBSecurityGrouptoFotoShrdevECSSecurityGroup0539FE1850008636D215": {
+   "Type": "AWS::EC2::SecurityGroupEgress",
+   "Properties": {
+    "Description": "Allow ALB to reach ECS tasks",
+    "DestinationSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ECSSecurityGroupA14DBE7D",
+      "GroupId"
+     ]
+    },
+    "FromPort": 5000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "ALBSecurityGroup29A3BDEF",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "ToPort": 5000
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/ALBSecurityGroup/to FotoShrdevECSSecurityGroup0539FE18:5000"
+   }
+  },
+  "FotoShrALB8F63C9F1": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internet-facing",
+    "SecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "ALBSecurityGroup29A3BDEF",
+       "GroupId"
+      ]
+     }
+    ],
+    "Subnets": [
+     {
+      "Ref": "FotoShrVPCPublicSubnet1Subnet081A5741"
+     },
+     {
+      "Ref": "FotoShrVPCPublicSubnet2Subnet423B5CFE"
+     }
+    ],
+    "Type": "application"
+   },
+   "DependsOn": [
+    "FotoShrVPCPublicSubnet1DefaultRoute6FEF640F",
+    "FotoShrVPCPublicSubnet1RouteTableAssociation06A22657",
+    "FotoShrVPCPublicSubnet2DefaultRoute2D927394",
+    "FotoShrVPCPublicSubnet2RouteTableAssociation6187F6FE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrALB/Resource"
+   }
+  },
+  "FotoShrALBHTTPListener606F7E98": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "FotoShrTargetGroupEFAEED1B"
+      },
+      "Type": "forward"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "FotoShrALB8F63C9F1"
+    },
+    "Port": 80,
+    "Protocol": "HTTP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrALB/HTTPListener/Resource"
+   }
+  },
+  "FotoShrTargetGroupEFAEED1B": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "HealthCheckEnabled": true,
+    "HealthCheckIntervalSeconds": 30,
+    "HealthCheckPath": "/health",
+    "HealthCheckProtocol": "HTTP",
+    "HealthCheckTimeoutSeconds": 10,
+    "HealthyThresholdCount": 2,
+    "Matcher": {
+     "HttpCode": "200"
+    },
+    "Port": 5000,
+    "Protocol": "HTTP",
+    "TargetGroupAttributes": [
+     {
+      "Key": "deregistration_delay.timeout_seconds",
+      "Value": "30"
+     },
+     {
+      "Key": "stickiness.enabled",
+      "Value": "false"
+     }
+    ],
+    "TargetType": "ip",
+    "UnhealthyThresholdCount": 3,
+    "VpcId": {
+     "Ref": "FotoShrVPC232DD348"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrTargetGroup/Resource"
+   }
+  },
+  "FotoShrAppSecrets7C0B46D6": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "Description": "Application secrets for FotoShr",
+    "GenerateSecretString": {
+     "ExcludeCharacters": " \"\\'@/\\",
+     "GenerateStringKey": "SECRET_KEY",
+     "PasswordLength": 50,
+     "SecretStringTemplate": "{\"SECRET_KEY\": \"\"}"
+    },
+    "Name": "fotoshr-app-secrets-dev"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrAppSecrets/Resource"
+   }
+  },
+  "FotoShrTaskDefinitionFB36A2BF": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Environment": [
+       {
+        "Name": "FLASK_ENV",
+        "Value": "production"
+       },
+       {
+        "Name": "HOST",
+        "Value": "0.0.0.0"
+       },
+       {
+        "Name": "PORT",
+        "Value": "5000"
+       },
+       {
+        "Name": "AWS_REGION",
+        "Value": "us-east-1"
+       },
+       {
+        "Name": "S3_BUCKET",
+        "Value": {
+         "Ref": "FotoShrImageBucket2F61FA68"
+        }
+       },
+       {
+        "Name": "S3_KEY_PREFIX",
+        "Value": "uploads/"
+       },
+       {
+        "Name": "UPLOAD_FOLDER",
+        "Value": "static/uploads"
+       },
+       {
+        "Name": "MAX_CONTENT_LENGTH",
+        "Value": "16777216"
+       }
+      ],
+      "Essential": true,
+      "HealthCheck": {
+       "Command": [
+        "CMD-SHELL",
+        "curl -f http://localhost:5000/health || exit 1"
+       ],
+       "Interval": 30,
+       "Retries": 5,
+       "StartPeriod": 60,
+       "Timeout": 10
+      },
+      "Image": "046668999526.dkr.ecr.us-east-1.amazonaws.com/fotoshr:latest",
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "FotoShrLogGroup50CEBECE"
+        },
+        "awslogs-stream-prefix": "fotoshr",
+        "awslogs-region": "us-east-1"
+       }
+      },
+      "Name": "FotoShrContainer",
+      "PortMappings": [
+       {
+        "ContainerPort": 5000,
+        "Protocol": "tcp"
+       }
+      ],
+      "Secrets": [
+       {
+        "Name": "RDS_HOSTNAME",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+           },
+           ":host::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "RDS_PORT",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+           },
+           ":port::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "RDS_DB_NAME",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+           },
+           ":dbname::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "RDS_USERNAME",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+           },
+           ":username::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "RDS_PASSWORD",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+           },
+           ":password::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "SECRET_KEY",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "FotoShrAppSecrets7C0B46D6"
+           },
+           ":SECRET_KEY::"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "Cpu": "512",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "ECSExecutionRoleA044C6CA",
+      "Arn"
+     ]
+    },
+    "Family": "fotoshr-dev",
+    "Memory": "1024",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "ECSTaskRoleF2ADB362",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrTaskDefinition/Resource"
+   }
+  },
+  "FotoShrFargateService6B331A66": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "FotoShrCluster1B3E47AA"
+    },
+    "DeploymentConfiguration": {
+     "Alarms": {
+      "AlarmNames": [],
+      "Enable": false,
+      "Rollback": false
+     },
+     "DeploymentCircuitBreaker": {
+      "Enable": true,
+      "Rollback": true
+     },
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 50
+    },
+    "DesiredCount": 1,
+    "EnableECSManagedTags": false,
+    "EnableExecuteCommand": true,
+    "HealthCheckGracePeriodSeconds": 300,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "FotoShrContainer",
+      "ContainerPort": 5000,
+      "TargetGroupArn": {
+       "Ref": "FotoShrTargetGroupEFAEED1B"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "ECSSecurityGroupA14DBE7D",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Ref": "FotoShrVPCPrivateSubnet1SubnetAB711DCA"
+       },
+       {
+        "Ref": "FotoShrVPCPrivateSubnet2Subnet5FB1CCEC"
+       }
+      ]
+     }
+    },
+    "TaskDefinition": {
+     "Ref": "FotoShrTaskDefinitionFB36A2BF"
+    }
+   },
+   "DependsOn": [
+    "ECSTaskRoleDefaultPolicy82FC9293",
+    "ECSTaskRoleF2ADB362",
+    "FotoShrALBHTTPListener606F7E98"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrFargateService/Service"
+   }
+  },
+  "FotoShrFargateServiceTaskCountTarget594FE063": {
+   "Type": "AWS::ApplicationAutoScaling::ScalableTarget",
+   "Properties": {
+    "MaxCapacity": 3,
+    "MinCapacity": 1,
+    "ResourceId": {
+     "Fn::Join": [
+      "",
+      [
+       "service/",
+       {
+        "Ref": "FotoShrCluster1B3E47AA"
+       },
+       "/",
+       {
+        "Fn::GetAtt": [
+         "FotoShrFargateService6B331A66",
+         "Name"
+        ]
+       }
+      ]
+     ]
+    },
+    "RoleARN": "arn:aws:iam::046668999526:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService",
+    "ScalableDimension": "ecs:service:DesiredCount",
+    "ServiceNamespace": "ecs"
+   },
+   "DependsOn": [
+    "ECSTaskRoleDefaultPolicy82FC9293",
+    "ECSTaskRoleF2ADB362"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrFargateService/TaskCount/Target/Resource"
+   }
+  },
+  "FotoShrFargateServiceTaskCountTargetCPUScaling30AF3419": {
+   "Type": "AWS::ApplicationAutoScaling::ScalingPolicy",
+   "Properties": {
+    "PolicyName": "FotoShrdevFotoShrFargateServiceTaskCountTargetCPUScaling57381A4B",
+    "PolicyType": "TargetTrackingScaling",
+    "ScalingTargetId": {
+     "Ref": "FotoShrFargateServiceTaskCountTarget594FE063"
+    },
+    "TargetTrackingScalingPolicyConfiguration": {
+     "PredefinedMetricSpecification": {
+      "PredefinedMetricType": "ECSServiceAverageCPUUtilization"
+     },
+     "ScaleInCooldown": 300,
+     "ScaleOutCooldown": 300,
+     "TargetValue": 70
+    }
+   },
+   "DependsOn": [
+    "ECSTaskRoleDefaultPolicy82FC9293",
+    "ECSTaskRoleF2ADB362"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrFargateService/TaskCount/Target/CPUScaling/Resource"
+   }
+  },
+  "FotoShrFargateServiceTaskCountTargetMemoryScalingFBEC5ED3": {
+   "Type": "AWS::ApplicationAutoScaling::ScalingPolicy",
+   "Properties": {
+    "PolicyName": "FotoShrdevFotoShrFargateServiceTaskCountTargetMemoryScaling050614E5",
+    "PolicyType": "TargetTrackingScaling",
+    "ScalingTargetId": {
+     "Ref": "FotoShrFargateServiceTaskCountTarget594FE063"
+    },
+    "TargetTrackingScalingPolicyConfiguration": {
+     "PredefinedMetricSpecification": {
+      "PredefinedMetricType": "ECSServiceAverageMemoryUtilization"
+     },
+     "ScaleInCooldown": 300,
+     "ScaleOutCooldown": 300,
+     "TargetValue": 80
+    }
+   },
+   "DependsOn": [
+    "ECSTaskRoleDefaultPolicy82FC9293",
+    "ECSTaskRoleF2ADB362"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrFargateService/TaskCount/Target/MemoryScaling/Resource"
+   }
+  },
+  "FotoShrFargateServiceTaskCountTargetRequestScalingF6C95559": {
+   "Type": "AWS::ApplicationAutoScaling::ScalingPolicy",
+   "Properties": {
+    "PolicyName": "FotoShrdevFotoShrFargateServiceTaskCountTargetRequestScaling474999C4",
+    "PolicyType": "TargetTrackingScaling",
+    "ScalingTargetId": {
+     "Ref": "FotoShrFargateServiceTaskCountTarget594FE063"
+    },
+    "TargetTrackingScalingPolicyConfiguration": {
+     "PredefinedMetricSpecification": {
+      "PredefinedMetricType": "ALBRequestCountPerTarget",
+      "ResourceLabel": {
+       "Fn::Join": [
+        "",
+        [
+         {
+          "Fn::Select": [
+           1,
+           {
+            "Fn::Split": [
+             "/",
+             {
+              "Ref": "FotoShrALBHTTPListener606F7E98"
+             }
+            ]
+           }
+          ]
+         },
+         "/",
+         {
+          "Fn::Select": [
+           2,
+           {
+            "Fn::Split": [
+             "/",
+             {
+              "Ref": "FotoShrALBHTTPListener606F7E98"
+             }
+            ]
+           }
+          ]
+         },
+         "/",
+         {
+          "Fn::Select": [
+           3,
+           {
+            "Fn::Split": [
+             "/",
+             {
+              "Ref": "FotoShrALBHTTPListener606F7E98"
+             }
+            ]
+           }
+          ]
+         },
+         "/",
+         {
+          "Fn::GetAtt": [
+           "FotoShrTargetGroupEFAEED1B",
+           "TargetGroupFullName"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "ScaleInCooldown": 300,
+     "ScaleOutCooldown": 300,
+     "TargetValue": 1000
+    }
+   },
+   "DependsOn": [
+    "ECSTaskRoleDefaultPolicy82FC9293",
+    "ECSTaskRoleF2ADB362"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/FotoShrFargateService/TaskCount/Target/RequestScaling/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/32TTW/bMAyGf0vvitYll13z0RYBgs2Ig14HWmZcLbIUiFSCwPB/H2TFH2mxnfjy4Suboum5nD//kM9PcKWZKk8zowvZ5AzqJOBKvxtUc9m8n5VYH+17thZZKIxWeSgscmSj2rvAeIDC4MhHtiRySgNrZwdzFC/bLIafwG/AeIWbyLy+AOP44K1l9BYHQ+rkni2ZQX3UaFm8GnfduSrWe5mjCl7z7c27cO7a+i/Y2soj0Rf+0uFWGFeRbHauGo73uhUaatnsXbp9FzNntOraTaoVtJDNKqhTutddpTCap3krfEmySbMYXrpZTUEGHmpk9JP6J7YBhgIIt5YYrMIB5Kh8amaz6outoI5SDRYq9LJJ44jGFA7gK+TJ5AfDl0rCrUBFslmbQIw+2nv5Cr6CuCJ02uBRW90vyGfiLIO26CfsfjZHf9EqLd1d5gpMXLr4kLULNjZggFgr46AswIBV2laXuWyW57PRqtvLnYNy1dVSjw/51KeJ0d49vZ7U0xCGrzFJWwGjDQI7UmC0rWQzdhzN3V0eSQoHD+qkbZWnc+PSPIC2FXskF3ycSiB29Zge7T9KmXcXXaJfAaFYEiHnDJW23f/0K/A5cCuyG384+20hv8/l4ukPaT3zwbKuUe5T/AtS5RRvUAQAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "FotoShr-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "S3BucketName": {
+   "Value": {
+    "Ref": "FotoShrImageBucket2F61FA68"
+   }
+  },
+  "DatabaseEndpoint": {
+   "Value": {
+    "Fn::GetAtt": [
+     "FotoShrDatabase83194326",
+     "Endpoint.Address"
+    ]
+   }
+  },
+  "DatabaseSecretArn": {
+   "Value": {
+    "Ref": "FotoShrDatabaseSecretAttachment5EB0F403"
+   }
+  },
+  "ECSClusterName": {
+   "Value": {
+    "Ref": "FotoShrCluster1B3E47AA"
+   }
+  },
+  "VPCId": {
+   "Value": {
+    "Ref": "FotoShrVPC232DD348"
+   }
+  },
+  "LoadBalancerDNS": {
+   "Value": {
+    "Fn::GetAtt": [
+     "FotoShrALB8F63C9F1",
+     "DNSName"
+    ]
+   }
+  },
+  "LoadBalancerHostedZone": {
+   "Value": {
+    "Fn::GetAtt": [
+     "FotoShrALB8F63C9F1",
+     "CanonicalHostedZoneID"
+    ]
+   }
+  },
+  "ApplicationURL": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "http://",
+      {
+       "Fn::GetAtt": [
+        "FotoShrALB8F63C9F1",
+        "DNSName"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "ECSServiceName": {
+   "Value": {
+    "Fn::GetAtt": [
+     "FotoShrFargateService6B331A66",
+     "Name"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

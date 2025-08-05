@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - FotoShr{% endblock %}
+
+{% block content %}
+<div class="gallery-header">
+    <h1>Image Gallery</h1>
+    
+    <div class="filters">
+        <form method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search images..." value="{{ current_search }}" class="search-input">
+            <select name="tag" class="tag-filter">
+                <option value="">All Tags</option>
+                {% for tag in all_tags %}
+                    <option value="{{ tag }}" {% if tag == current_tag %}selected{% endif %}>{{ tag }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            {% if current_search or current_tag %}
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="gallery-grid" id="galleryGrid">
+    {% for image in images %}
+        <div class="gallery-item" data-image-id="{{ image.id }}">
+            <img src="{{ image.image_url }}" 
+                 alt="{{ image.title }}" 
+                 class="gallery-image"
+                 loading="lazy">
+            <div class="gallery-overlay">
+                <h3>{{ image.title }}</h3>
+                {% if image.tags %}
+                    <div class="tags">
+                        {% for tag in image.tags.split(',') %}
+                            <span class="tag">{{ tag.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="no-images">
+            <p>No images found. <a href="{{ url_for('upload') }}">Upload your first image!</a></p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

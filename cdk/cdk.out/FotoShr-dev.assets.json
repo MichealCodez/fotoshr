@@ -1,0 +1,36 @@
+{
+  "version": "45.0.0",
+  "files": {
+    "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200": {
+      "displayName": "FotoShr-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider Code",
+      "source": {
+        "path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "046668999526-us-east-1-4ff74a0d": {
+          "bucketName": "cdk-hnb659fds-assets-046668999526-us-east-1",
+          "objectKey": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::046668999526:role/cdk-hnb659fds-file-publishing-role-046668999526-us-east-1"
+        }
+      }
+    },
+    "25eabe4bc579c7d10c35c26e92e76097f17c9bbd58b61c937e6d5b072d546a2f": {
+      "displayName": "FotoShr-dev Template",
+      "source": {
+        "path": "FotoShr-dev.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "046668999526-us-east-1-d1cca137": {
+          "bucketName": "cdk-hnb659fds-assets-046668999526-us-east-1",
+          "objectKey": "25eabe4bc579c7d10c35c26e92e76097f17c9bbd58b61c937e6d5b072d546a2f.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::046668999526:role/cdk-hnb659fds-file-publishing-role-046668999526-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
